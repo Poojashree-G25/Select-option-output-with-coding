@@ -1,0 +1,25 @@
+select option output:
+TABLES:EKPO.
+TYPES: BEGIN OF ts,
+        ebeln TYPE ekpo-ebeln,
+        statu TYPE ekpo-statu,
+        aedat TYPE ekpo-aedat,
+        txz01 TYPE ekpo-txz01,
+        matnr TYPE ekpo-matnr,
+      END OF ts.
+DATA:IT TYPE STANDARD TABLE OF TS,
+      WA TYPE TS.
+SELECT-OPTIONS:S_EBELN FOR EKPO-EBELN.
+START-OF-SELECTION.
+SELECT EBELN STATU AEDAT TXZ01 MATNR FROM EKPO INTO CORRESPONDING FIELDS OF TABLE IT WHERE EBELN IN S_EBELN.
+
+LOOP AT IT INTO WA.
+  IF WA IS NOT INITIAL.
+    WRITE: / WA-EBELN,
+             WA-STATU,
+             WA-AEDAT,
+             WA-TXZ01,
+             WA-MATNR.
+    CLEAR WA.
+    ENDIF.
+    ENDLOOP.
